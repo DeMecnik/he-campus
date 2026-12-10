@@ -34,7 +34,7 @@ services:
       - key: QUEUE_CONNECTION
         value: sync
       - key: CORS_ALLOWED_ORIGINS
-        value: http://localhost:5173
+        value: http://localhost:5173,https://he-campus.pages.dev
 
 databases:
   - name: he-campus-db
