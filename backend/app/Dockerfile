@@ -1,17 +1,15 @@
 FROM php:8.3-apache
 
-ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
-
 RUN apt-get update && apt-get install -y --no-install-recommends \
-        libcurl4-openssl-dev libicu-dev libonig-dev libpq-dev libsqlite3-dev libxml2-dev unzip \
-    && docker-php-ext-install curl intl mbstring pdo_pgsql pdo_sqlite pgsql sqlite3 \
+        libonig-dev libpq-dev unzip \
+    && docker-php-ext-install mbstring pdo_pgsql \
     && a2enmod rewrite \
-    && sed -ri -e "s!/var/www/html!${APACHE_DOCUMENT_ROOT}!g" \
+    && sed -i 's!/var/www/html!/var/www/html/public!g' \
         /etc/apache2/sites-available/000-default.conf \
-    && sed -ri -e 's/Listen 80/Listen 10000/' /etc/apache2/ports.conf \
-    && sed -ri -e 's/<VirtualHost \*:80>/<VirtualHost *:10000>/' \
+    && sed -i 's/Listen 80/Listen 10000/' /etc/apache2/ports.conf \
+    && sed -i 's/:80>/:10000>/' \
         /etc/apache2/sites-available/000-default.conf \
-    && sed -ri -e 's!AllowOverride None!AllowOverride All!g' \
+    && sed -i 's/AllowOverride None/AllowOverride All/g' \
         /etc/apache2/apache2.conf \
     && rm -rf /var/lib/apt/lists/*
 
