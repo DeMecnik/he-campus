@@ -1,0 +1,12 @@
+; Copy to php.ini and set extension_dir to your PHP installation's ext folder.
+; The local php.ini used on this machine is ignored by Git.
+extension_dir = "C:/path/to/php/ext"
+extension=curl
+extension=fileinfo
+extension=mbstring
+extension=openssl
+extension=pdo_sqlite
+extension=sqlite3
+extension=zip
+allow_url_fopen=On
+date.timezone=Africa/Lagos

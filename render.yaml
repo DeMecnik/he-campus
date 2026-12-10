@@ -1,0 +1,43 @@
+services:
+  - type: web
+    name: he-campus-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./backend/app/Dockerfile
+    dockerContext: ./backend/app
+    healthCheckPath: /up
+    envVars:
+      - key: APP_NAME
+        value: HE Campus
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: APP_TIMEZONE
+        value: Africa/Lagos
+      - key: APP_KEY
+        generateValue: true
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: LOG_LEVEL
+        value: warning
+      - key: DB_CONNECTION
+        value: pgsql
+      - key: DB_URL
+        fromDatabase:
+          name: he-campus-db
+          property: connectionString
+      - key: SESSION_DRIVER
+        value: file
+      - key: CACHE_STORE
+        value: file
+      - key: QUEUE_CONNECTION
+        value: sync
+      - key: CORS_ALLOWED_ORIGINS
+        value: http://localhost:5173
+
+databases:
+  - name: he-campus-db
+    plan: free
+    databaseName: hecampus
+    ipAllowList: []

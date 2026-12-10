@@ -1,0 +1,7 @@
+{
+  "name": "he-campus",
+  "private": true,
+  "scripts": {
+    "dev": "node start.mjs"
+  }
+}
